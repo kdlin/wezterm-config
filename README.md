@@ -9,6 +9,7 @@ meaning.
 Cross-platform: Windows and macOS both work from this single file.
 
 ---
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/022658b9-2933-4c98-8e04-43c553ae2d82" />
 
 ## Fresh machine setup
 
