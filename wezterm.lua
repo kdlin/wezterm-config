@@ -99,22 +99,25 @@ config.color_schemes = {
 		-- black where GitHub Dark's brights used to wash together.
 		ansi = {
 			"#171717", -- black: --bg-surface
-			resend.red,
-			resend.green,
-			resend.amber,
-			resend.blue,
-			resend.violet, -- magenta slot
-			resend.cyan,
+			-- red/green/yellow are neon so Claude Code's dark-ansi code blocks
+			-- (strings, numbers/comments, function names) match the pink/cyan
+			-- accents; still red/green/yellow so errors and diffs read right
+			"#FF5C8A", -- red: neon rose (was resend.red)
+			"#3DFFA2", -- green: neon mint (was resend.green)
+			"#FFE14D", -- yellow: neon lemon (was resend.amber)
+			"#218BFF", -- blue: GitHub blue-4
+			"#E85AAD", -- magenta slot: GitHub pink-4
+			"#00C2E0", -- cyan
 			"#D0D0D0", -- white: --text-secondary
 		},
 		brights = {
 			"#6F6F6F", -- bright black: --text-disabled
-			resend.red_hi,
-			resend.green_hi,
-			resend.amber_hi,
-			resend.blue_hi,
-			resend.violet_hi,
-			resend.cyan_hi,
+			"#FF8FB0", -- bright red (was resend.red_hi)
+			"#8CFFC8", -- bright green (was resend.green_hi)
+			"#FFF08A", -- bright yellow (was resend.amber_hi)
+			"#54AEFF", -- GitHub blue-3
+			"#FF80C8", -- GitHub pink-3
+			"#4FD8EE",
 			"#FFFFFF", -- bright white: --text-primary
 		},
 		-- Tab bar rides Resend's grey ramp instead of hand-picked greys.
@@ -130,10 +133,120 @@ config.color_schemes = {
 			new_tab_hover = { bg_color = resend.gray_2, fg_color = resend.gray_11 },
 		},
 	},
+
+	-- Jax Glass: the Jax app / Obsidian theme look. Near-black glass, white
+	-- text, one pink accent (#E97A9D) plus white. Claude Code runs the
+	-- "dark-ansi" theme, which paints its own UI from these slots, so the
+	-- mapping below is chosen for Claude Code first (read from its binary,
+	-- v2.1.323):
+	--   bright red    -> Claude's accent (logo, spinner, its text) AND errors
+	--   bright yellow -> the spinner shimmer AND warnings
+	--   bright magenta-> skill / bash borders
+	--   bright blue   -> permission prompts, suggestions
+	--   bright cyan   -> plan mode
+	--   white         -> prompt border, inactive / subtle text
+	--   red / green   -> diff removed / added (kept true red and green)
+	-- So pink + a white-pink shimmer is the accent, and warnings read as pale
+	-- pink instead of yellow (accepted trade: they keep their warning icon).
+	["Jax Glass"] = {
+		foreground = "#F0F0F0",
+		background = "#050507",
+		cursor_bg = "#E97A9D",
+		cursor_fg = "#050507",
+		cursor_border = "#E97A9D",
+		selection_bg = "#3D1F2B", -- pink wash
+		selection_fg = "#FFFFFF",
+		ansi = {
+			"#171717", -- black
+			"#FF5A5F", -- red: diff removed, a true red so it never reads as the accent
+			"#3DFFA2", -- green: diff added
+			"#FFE14D", -- yellow
+			"#218BFF", -- blue
+			"#E97A9D", -- magenta: the accent
+			"#00C2E0", -- cyan
+			"#B4B7B8", -- white: hairline prompt border, subtle text
+		},
+		brights = {
+			"#6F6F6F", -- bright black
+			"#E97A9D", -- bright red: Claude's accent (and errors)
+			"#8CFFC8", -- bright green: success
+			"#FFD6E2", -- bright yellow: shimmer, pink fading to white
+			"#79B8FF", -- bright blue: permission prompts
+			"#FFB3C8", -- bright magenta: skill / bash borders
+			"#4FD8EE", -- bright cyan: plan mode
+			"#FFFFFF", -- bright white: Claude Code's main text
+		},
+		-- the tab strip is the terminal background at the same alpha as the
+		-- glass (window_background_opacity 0.60), so tabs blend into the window;
+		-- the active tab is a solid lifted gray, no pink
+		tab_bar = {
+			background = "rgba(5,5,7,60%)",
+			active_tab = { bg_color = "#3A3D42", fg_color = "#FFFFFF" }, -- solid: tab colors may ignore alpha, and white-on-white was unreadable
+			inactive_tab = { bg_color = "rgba(5,5,7,60%)", fg_color = "#8A8D92" },
+			inactive_tab_hover = { bg_color = "rgba(255,255,255,6%)", fg_color = resend.gray_12 },
+			new_tab = { bg_color = "rgba(5,5,7,60%)", fg_color = "#8A8D92" },
+			new_tab_hover = { bg_color = "rgba(255,255,255,6%)", fg_color = resend.gray_12 },
+		},
+	},
+
+	-- Tide Blossom: light, cool-white ground with a cyan tint, pink as the
+	-- one warm accent (cursor + active tab). Light themes invert the dark
+	-- rules above: hues have to be DARK to read, so the normal row sits at
+	-- 4.5-5.6 contrast against the background and the bright row is lighter
+	-- (3.3-4.2), still distinguishable but secondary. ANSI "white" is a mid
+	-- slate, not white -- programs that print white assuming a dark terminal
+	-- would otherwise vanish.
+	["Tide Blossom"] = {
+		foreground = "#2B3440",
+		background = "#F6FAFB",
+		cursor_bg = "#D6418F",
+		cursor_fg = "#FFFFFF",
+		cursor_border = "#D6418F",
+		selection_bg = "#CDEEF4", -- cyan wash
+		selection_fg = "#1F2933",
+		ansi = {
+			"#2B3440", -- black
+			"#C2264F", -- red
+			"#17804F", -- green
+			"#9A6200", -- yellow
+			"#1F63BD", -- blue
+			"#B82E78", -- magenta: pink
+			"#0A7C8F", -- cyan
+			"#7A8693", -- white: mid slate
+		},
+		brights = {
+			"#5C6773",
+			"#D93D66",
+			"#1F9A62",
+			"#B57400",
+			"#3878D6",
+			"#D6418F",
+			"#0E96AC",
+			"#A3AFBA",
+		},
+		tab_bar = {
+			background = "#E6F4F7",
+			active_tab = { bg_color = "#F9D6E6", fg_color = "#2B3440" },
+			inactive_tab = { bg_color = "#E6F4F7", fg_color = "#7A8693" },
+			inactive_tab_hover = { bg_color = "#D3EDF2", fg_color = "#2B3440" },
+			new_tab = { bg_color = "#E6F4F7", fg_color = "#7A8693" },
+			new_tab_hover = { bg_color = "#D3EDF2", fg_color = "#2B3440" },
+		},
+	},
+}
+
+-- Status bar colors per scheme. The dark values are tuned for black and
+-- disappear on a light ground, so the timer/clock text follows the scheme.
+local status_colors = {
+	["Jax Glass"] = { done = "#E97A9D", paused = resend.gray_11, running = "#FFFFFF", clock = "#6F6F6F" },
+	["ChatGPT"] = { done = resend.red_hi, paused = resend.gray_11, running = resend.amber_hi, clock = "#6F6F6F" },
+	["Tide Blossom"] = { done = "#C2264F", paused = "#7A8693", running = "#0A7C8F", clock = "#7A8693" },
 }
 
 -- ui
-config.color_scheme = "ChatGPT"
+-- Swap between "Jax Glass" (dark, pink), "ChatGPT" (dark) and "Tide Blossom" (light).
+config.color_scheme = "Jax Glass"
+local status = status_colors[config.color_scheme] or status_colors["ChatGPT"]
 config.max_fps = 60
 
 -- NOTE for future sessions: do NOT try to fake a glass/glow effect here.
@@ -158,12 +271,13 @@ config.animation_fps = 1
 -- Default already prefers the low-power adapter, but pin it so a future
 -- WezTerm default change cannot silently move this to the discrete GPU.
 config.webgpu_power_preference = "LowPower"
--- Both Regular and Bold of Amazon Ember Mono are installed (per-user, in
--- %LOCALAPPDATA%\Microsoft\Windows\Fonts), so no weight pin is needed and bold
--- text actually renders bold. Hack Nerd Font stays as fallback: Ember Mono has
--- no Nerd Font/powerline glyphs, which the statusline needs.
+-- SF Mono at Medium weight: Regular read slightly thin, DemiBold too heavy. All SF Mono weights
+-- (Light..Heavy) are installed, so bold text still steps up to real Bold.
+-- Hack Nerd Font stays as fallback: SF Mono has no Nerd Font/powerline
+-- glyphs, which the statusline needs. Also installed if switching back:
+-- "Amazon Ember Mono", "Maple Mono".
 config.font = wezterm.font_with_fallback({
-	"Amazon Ember Mono",
+	{ family = "SF Mono", weight = "Medium" },
 	"Hack Nerd Font",
 })
 
@@ -172,14 +286,34 @@ config.font = wezterm.font_with_fallback({
 -- on some GPU/driver combos in this WezTerm build (confirmed via WezTerm's
 -- own GitHub discussion #4803). Reverted to WebGpu (also nightly's default,
 -- known-good colors). If flicker returns, try "Software" instead of OpenGL.
-config.front_end = "WebGpu"
+--
+-- 2026-11-22: WebGpu draws the window opaque on Windows (tested: pure black
+-- even at window_background_opacity = 0), so no transparency or Acrylic glass
+-- ever showed through on it. Trying OpenGL again to get the glass. If colors
+-- look washed out / gray, set use_opengl = false (back to WebGpu, no glass).
+local use_opengl = true
+config.front_end = use_opengl and "OpenGL" or "WebGpu"
 
 config.enable_tab_bar = true
 config.hide_tab_bar_if_only_one_tab = false -- always show tabs (like his tmux bar)
 config.use_fancy_tab_bar = false -- compact text tabs, closer to the tmux look
 config.tab_bar_at_bottom = false
 config.tab_max_width = 32
-config.window_decorations = "RESIZE"
+-- "NONE", not "RESIZE": with the glass on, the RESIZE grab area renders as a
+-- thick gray frame around the window (2026-11-22). Resize with Win+arrows
+-- or Alt+Space > Size; set back to "RESIZE" to get edge dragging again.
+-- Frameless windows lose Windows 11's rounded corners, so round-corners.ps1
+-- asks DWM for them (and no border) each time a window opens or the config
+-- reloads. Runs in the background so it never blocks the window.
+if is_windows then
+	wezterm.on("window-config-reloaded", function()
+		wezterm.background_child_process({
+			"powershell.exe", "-NoProfile", "-WindowStyle", "Hidden", "-ExecutionPolicy", "Bypass",
+			"-File", wezterm.config_dir .. "\\round-corners.ps1",
+		})
+	end)
+end
+config.window_decorations = "NONE"
 
 -- Compact tab titles: keep the active/inactive colors from tab_bar above,
 -- but truncate the text hard so tabs stay readable in a narrow window
@@ -369,13 +503,13 @@ wezterm.on("update-right-status", function(window, _pane)
 		-- is small text on black, where step 9 is too dim to catch the eye.
 		if not t.paused and remaining <= 0 then
 			text = (t.label or "Timer") .. " done!"
-			color = resend.red_hi
+			color = status.done
 		elseif t.paused then
 			text = format_remaining(remaining) .. (t.label and (" " .. t.label) or "") .. " ⏸"
-			color = resend.gray_11
+			color = status.paused
 		else
 			text = format_remaining(remaining) .. (t.label and (" " .. t.label) or "")
-			color = resend.amber_hi
+			color = status.running
 		end
 		table.insert(segments, { Foreground = { Color = color } })
 		table.insert(segments, { Text = "⏱ " .. text .. "  " })
@@ -383,7 +517,7 @@ wezterm.on("update-right-status", function(window, _pane)
 
 	-- Clock is ambient, not information you act on, so it stays the dimmest
 	-- thing in the bar and never competes with an active timer.
-	table.insert(segments, { Foreground = { Color = "#6F6F6F" } })
+	table.insert(segments, { Foreground = { Color = status.clock } })
 	table.insert(segments, { Text = wezterm.strftime("%Y-%m-%d %H:%M ") })
 
 	window:set_right_status(wezterm.format(segments))
@@ -405,13 +539,26 @@ config.inactive_pane_hsb = {
 -- pixel size and reflows the grid to more/fewer cells.
 config.adjust_window_size_when_changing_font_size = false
 
+-- Real glass on Windows: Acrylic blurs the desktop behind the window, and the
+-- scheme's near-black is drawn over it at partial alpha so text stays crisp.
+-- This is the OS material, not a faked glow (see the NOTE above). It needs
+-- the OpenGL front end (see use_opengl above) and Windows "Transparency
+-- effects" on (it was, 2026-11-22). win32_acrylic_accent_color is ignored on
+-- Windows 11 build 22621+ (this machine is 26300), so it isn't set.
+-- If it ever looks gray, set use_acrylic = false for plain 0.85 opacity.
+local use_acrylic = true
 if is_windows then
-	-- Plain opacity (WezTerm's own alpha) instead of Acrylic, which renders
-	-- solid gray unless Windows "Transparency effects" is enabled AND the DWM
-	-- composition supports it. This is reliable everywhere.
-	config.window_background_opacity = 0.85
+	if use_acrylic and use_opengl then
+		config.win32_system_backdrop = "Acrylic"
+		config.window_background_opacity = 0.60
+	else
+		config.window_background_opacity = 0.85
+	end
 	config.window_frame.font_size = 10.0
 end
+
+-- breathing room so text floats inside the glass instead of touching its edge
+config.window_padding = { left = 14, right = 14, top = 10, bottom = 6 }
 
 if is_macos then
 	config.window_background_opacity = 0.8
