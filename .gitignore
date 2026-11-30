@@ -21,3 +21,4 @@ desktop.ini
 # Editor directories
 .vscode/
 .idea/
+*.bak*
