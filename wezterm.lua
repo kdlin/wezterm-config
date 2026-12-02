@@ -313,8 +313,9 @@ if is_windows then
 		})
 	end)
 end
--- macOS: "RESIZE" keeps edge dragging; the gray-frame issue above is Windows-only.
-config.window_decorations = is_macos and "RESIZE" or "NONE"
+-- 2026-12-01: "RESIZE" on all platforms for edge dragging. The gray frame noted
+-- above never came back on Windows; set "NONE" there again if it does.
+config.window_decorations = "RESIZE"
 
 -- Compact tab titles: keep the active/inactive colors from tab_bar above,
 -- but truncate the text hard so tabs stay readable in a narrow window
