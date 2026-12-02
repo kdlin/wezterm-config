@@ -134,103 +134,54 @@ config.color_schemes = {
 		},
 	},
 
-	-- Jax Glass: the Jax app / Obsidian theme look. Near-black glass, white
-	-- text, one pink accent (#E97A9D) plus white. Claude Code runs the
-	-- "dark-ansi" theme, which paints its own UI from these slots, so the
-	-- mapping below is chosen for Claude Code first (read from its binary,
-	-- v2.1.323):
-	--   bright red    -> Claude's accent (logo, spinner, its text) AND errors
-	--   bright yellow -> the spinner shimmer AND warnings
-	--   bright magenta-> skill / bash borders
-	--   bright blue   -> permission prompts, suggestions
+	-- Jax Glass (Apple glass, 2026-12-01): white accent on macOS dark-mode
+	-- system colors, read from NSColor under darkAqua on this Mac (macOS 27.2).
+	-- Labels are white at Apple's alpha steps, composited over #1E1E1E:
+	--   label 85% = #DDDDDD, secondary 55% = #9A9A9A, separator 12% = #393939.
+	-- Claude Code runs "dark-ansi", which paints its UI from these slots:
+	--   bright red    -> Claude's accent AND errors (white now; errors keep their icon)
+	--   bright yellow -> spinner shimmer AND warnings (silver, so white has a glint)
+	--   bright magenta-> skill / bash borders (Graphite, the system accent)
+	--   bright blue   -> permission prompts (Apple's high-contrast dark blue)
 	--   bright cyan   -> plan mode
-	--   white         -> prompt border, inactive / subtle text
-	--   red / green   -> diff removed / added (kept true red and green)
-	-- So pink + a white-pink shimmer is the accent, and warnings read as pale
-	-- pink instead of yellow (accepted trade: they keep their warning icon).
+	--   white         -> prompt border, subtle text (secondary label)
+	--   red / green   -> diff removed / added (systemRed / systemGreen)
 	["Jax Glass"] = {
-		foreground = "#F0F0F0",
-		background = "#050507",
-		cursor_bg = "#E97A9D",
-		cursor_fg = "#050507",
-		cursor_border = "#E97A9D",
-		selection_bg = "#3D1F2B", -- pink wash
+		foreground = "#DDDDDD", -- labelColor
+		background = "#1E1E1E", -- windowBackgroundColor (glass via opacity + blur)
+		cursor_bg = "#FFFFFF",
+		cursor_fg = "#1E1E1E",
+		cursor_border = "#FFFFFF",
+		selection_bg = "#464646", -- unemphasizedSelectedContentBackgroundColor
 		selection_fg = "#FFFFFF",
 		ansi = {
-			"#171717", -- black
-			"#FF5A5F", -- red: diff removed, a true red so it never reads as the accent
-			"#3DFFA2", -- green: diff added
-			"#FFE14D", -- yellow
-			"#218BFF", -- blue
-			"#E97A9D", -- magenta: the accent
-			"#00C2E0", -- cyan
-			"#B4B7B8", -- white: hairline prompt border, subtle text
+			"#393939", -- black: separator
+			"#FF4245", -- red: systemRed
+			"#30D158", -- green: systemGreen
+			"#FFD600", -- yellow: systemYellow
+			"#0091FF", -- blue: systemBlue
+			"#FFFFFF", -- magenta: the accent (white)
+			"#00D2E0", -- cyan: systemTeal
+			"#9A9A9A", -- white: secondaryLabel
 		},
 		brights = {
-			"#6F6F6F", -- bright black
-			"#E97A9D", -- bright red: Claude's accent (and errors)
-			"#8CFFC8", -- bright green: success
-			"#FFD6E2", -- bright yellow: shimmer, pink fading to white
-			"#79B8FF", -- bright blue: permission prompts
-			"#FFB3C8", -- bright magenta: skill / bash borders
-			"#4FD8EE", -- bright cyan: plan mode
+			"#8C8C8C", -- bright black: Graphite (controlAccentColor)
+			"#FFFFFF", -- bright red: Claude's accent (and errors)
+			"#30D158", -- bright green: success
+			"#B4B4B4", -- bright yellow: shimmer, white to silver
+			"#409CFF", -- bright blue: permission prompts
+			"#8C8C8C", -- bright magenta: skill / bash borders
+			"#3CD3FE", -- bright cyan: plan mode (systemCyan)
 			"#FFFFFF", -- bright white: Claude Code's main text
 		},
-		-- the tab strip is the terminal background at the same alpha as the
-		-- glass (window_background_opacity 0.60), so tabs blend into the window;
-		-- the active tab is a solid lifted gray, no pink
+		-- tabs sit on the glass; the active tab is Apple's selection gray
 		tab_bar = {
-			background = "rgba(5,5,7,60%)",
-			active_tab = { bg_color = "#3A3D42", fg_color = "#FFFFFF" }, -- solid: tab colors may ignore alpha, and white-on-white was unreadable
-			inactive_tab = { bg_color = "rgba(5,5,7,60%)", fg_color = "#8A8D92" },
-			inactive_tab_hover = { bg_color = "rgba(255,255,255,6%)", fg_color = resend.gray_12 },
-			new_tab = { bg_color = "rgba(5,5,7,60%)", fg_color = "#8A8D92" },
-			new_tab_hover = { bg_color = "rgba(255,255,255,6%)", fg_color = resend.gray_12 },
-		},
-	},
-
-	-- Tide Blossom: light, cool-white ground with a cyan tint, pink as the
-	-- one warm accent (cursor + active tab). Light themes invert the dark
-	-- rules above: hues have to be DARK to read, so the normal row sits at
-	-- 4.5-5.6 contrast against the background and the bright row is lighter
-	-- (3.3-4.2), still distinguishable but secondary. ANSI "white" is a mid
-	-- slate, not white -- programs that print white assuming a dark terminal
-	-- would otherwise vanish.
-	["Tide Blossom"] = {
-		foreground = "#2B3440",
-		background = "#F6FAFB",
-		cursor_bg = "#D6418F",
-		cursor_fg = "#FFFFFF",
-		cursor_border = "#D6418F",
-		selection_bg = "#CDEEF4", -- cyan wash
-		selection_fg = "#1F2933",
-		ansi = {
-			"#2B3440", -- black
-			"#C2264F", -- red
-			"#17804F", -- green
-			"#9A6200", -- yellow
-			"#1F63BD", -- blue
-			"#B82E78", -- magenta: pink
-			"#0A7C8F", -- cyan
-			"#7A8693", -- white: mid slate
-		},
-		brights = {
-			"#5C6773",
-			"#D93D66",
-			"#1F9A62",
-			"#B57400",
-			"#3878D6",
-			"#D6418F",
-			"#0E96AC",
-			"#A3AFBA",
-		},
-		tab_bar = {
-			background = "#E6F4F7",
-			active_tab = { bg_color = "#F9D6E6", fg_color = "#2B3440" },
-			inactive_tab = { bg_color = "#E6F4F7", fg_color = "#7A8693" },
-			inactive_tab_hover = { bg_color = "#D3EDF2", fg_color = "#2B3440" },
-			new_tab = { bg_color = "#E6F4F7", fg_color = "#7A8693" },
-			new_tab_hover = { bg_color = "#D3EDF2", fg_color = "#2B3440" },
+			background = "rgba(30,30,30,60%)",
+			active_tab = { bg_color = "#464646", fg_color = "#FFFFFF" },
+			inactive_tab = { bg_color = "rgba(30,30,30,60%)", fg_color = "#9A9A9A" },
+			inactive_tab_hover = { bg_color = "rgba(255,255,255,10%)", fg_color = "#DDDDDD" },
+			new_tab = { bg_color = "rgba(30,30,30,60%)", fg_color = "#9A9A9A" },
+			new_tab_hover = { bg_color = "rgba(255,255,255,10%)", fg_color = "#DDDDDD" },
 		},
 	},
 }
@@ -238,13 +189,13 @@ config.color_schemes = {
 -- Status bar colors per scheme. The dark values are tuned for black and
 -- disappear on a light ground, so the timer/clock text follows the scheme.
 local status_colors = {
-	["Jax Glass"] = { done = "#E97A9D", paused = resend.gray_11, running = "#FFFFFF", clock = "#6F6F6F" },
+	["Jax Glass"] = { done = "#FFFFFF", paused = "#9A9A9A", running = "#DDDDDD", clock = "#8C8C8C" },
 	["ChatGPT"] = { done = resend.red_hi, paused = resend.gray_11, running = resend.amber_hi, clock = "#6F6F6F" },
 	["Tide Blossom"] = { done = "#C2264F", paused = "#7A8693", running = "#0A7C8F", clock = "#7A8693" },
 }
 
 -- ui
--- Swap between "Jax Glass" (dark, pink), "ChatGPT" (dark) and "Tide Blossom" (light).
+-- Swap between "Jax Glass" (dark, Apple glass, white accent), "ChatGPT" (dark) and "Tide Blossom" (light).
 config.color_scheme = "Jax Glass"
 local status = status_colors[config.color_scheme] or status_colors["ChatGPT"]
 config.max_fps = 60
@@ -291,7 +242,7 @@ config.font = wezterm.font_with_fallback({
 -- even at window_background_opacity = 0), so no transparency or Acrylic glass
 -- ever showed through on it. Trying OpenGL again to get the glass. If colors
 -- look washed out / gray, set use_opengl = false (back to WebGpu, no glass).
-local use_opengl = true
+local use_opengl = is_windows and true or false -- macOS: WebGpu (Metal) draws the blur natively
 config.front_end = use_opengl and "OpenGL" or "WebGpu"
 
 config.enable_tab_bar = true
@@ -563,8 +514,10 @@ end
 config.window_padding = { left = 14, right = 14, top = 10, bottom = 6 }
 
 if is_macos then
-	config.window_background_opacity = 0.8
-	config.macos_window_background_blur = 50
+	-- Apple glass: lighter tint, heavier blur, real window shadow
+	config.window_background_opacity = 0.72
+	config.macos_window_background_blur = 70
+	config.window_decorations = "RESIZE|MACOS_FORCE_ENABLE_SHADOW"
 	config.font_size = 15.0
 	config.window_frame.font_size = 13.0
 end
