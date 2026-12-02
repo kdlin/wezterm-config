@@ -313,7 +313,8 @@ if is_windows then
 		})
 	end)
 end
-config.window_decorations = "NONE"
+-- macOS: "RESIZE" keeps edge dragging; the gray-frame issue above is Windows-only.
+config.window_decorations = is_macos and "RESIZE" or "NONE"
 
 -- Compact tab titles: keep the active/inactive colors from tab_bar above,
 -- but truncate the text hard so tabs stay readable in a narrow window
@@ -660,11 +661,16 @@ config.keys = {
 	-- Plain Ctrl+W closes the current tab (confirm prompt first).
 	-- NOTE: this overrides bash/zsh's default Ctrl+W (delete-word-backward)
 	-- inside any shell running in WezTerm -- accepted tradeoff, chosen deliberately.
-	{ key = "w", mods = "CTRL", action = wezterm.action.CloseCurrentTab({ confirm = true }) },
 	-- Plain Ctrl+T opens a new tab.
 	-- NOTE: this overrides bash/zsh's default Ctrl+T (transpose-chars)
 	-- inside any shell running in WezTerm -- accepted tradeoff, chosen deliberately.
 	{ key = "t", mods = "CTRL", action = wezterm.action.SpawnTab("CurrentPaneDomain") },
 }
+
+-- Ctrl+W close-tab is Windows-only. On macOS, Karabiner turns Cmd+Backspace into
+-- Ctrl+W (delete word) in terminals, and Cmd+W already closes tabs (2026-12-01).
+if is_windows then
+	table.insert(config.keys, { key = "w", mods = "CTRL", action = wezterm.action.CloseCurrentTab({ confirm = true }) })
+end
 
 return config
